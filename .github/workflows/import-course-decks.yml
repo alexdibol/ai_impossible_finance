@@ -1,0 +1,63 @@
+name: One-time import of original course decks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-course-decks.yml']
+permissions:
+  contents: write
+jobs:
+  import-decks:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify all original PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p decks
+          python -m pip install 'gdown==5.2.0'
+          gdown '1TWTlLXxsL8tda6J32P9CnhV0twZGroU5' -O 'decks/deck_lab_01.pdf'
+          echo '77b5b54c6a9533e774efb48ed7e443003052e0c69d8dd80f4b9da12351cd813b  decks/deck_lab_01.pdf' | sha256sum -c -
+          gdown '1EPpYkUlohD67dZloxLzcQBQ5-2kIvzwW' -O 'decks/deck_lab_02.pdf'
+          echo '3ccaa015a6f973bb31ffb8628f117f4953c66dd874150b55ec3fe219c23e4323  decks/deck_lab_02.pdf' | sha256sum -c -
+          gdown '1b_QCya2D-EHpS4u6hc0qVVbcD0lmuR25' -O 'decks/deck_lab_03.pdf'
+          echo 'fb545a6e9cdfff004dbbd267920cbd43e01583baab7e1b163a4ea83ea075cd8b  decks/deck_lab_03.pdf' | sha256sum -c -
+          gdown '1YTBnMFtnBTgERBfYViLsJOA7Tt-VHxsu' -O 'decks/deck_lab_04.pdf'
+          echo '15ef016f9c698d9788201122157a9780c2f58b718b77655cbaf71c81ab4bdc27  decks/deck_lab_04.pdf' | sha256sum -c -
+          gdown '1ngOA1m5Az_IavudDjj7bdvOnog1hp1FK' -O 'decks/deck_lab_05.pdf'
+          echo '09368a15f9c04de560c65e5bbd31ae32b2f60242c9853f68bbcf7f51528e9d78  decks/deck_lab_05.pdf' | sha256sum -c -
+          gdown '1eHiJMytW_fCf4GN-Mw6HMaAdrmkx-nFV' -O 'decks/deck_lab_06.pdf'
+          echo '0dfb56dcf6b801e917d88819d29aa43f46a8acd2dac357f25b8f8c7ee79dd8f8  decks/deck_lab_06.pdf' | sha256sum -c -
+          gdown '1Y0wPLKNBUP12kgi1Qy7HA5XNPFAqNo_f' -O 'decks/deck_lab_07.pdf'
+          echo '4635310dfd66c19bb2d80a7f778a501d016750f94e15191c89a2718b60e1b908  decks/deck_lab_07.pdf' | sha256sum -c -
+          gdown '1kIy8htrMHCve8Jxsm7_nIUosNoC8VP33' -O 'decks/deck_lab_08.pdf'
+          echo '7914cdfb301a7f59cfdc624da5779438cb170362b8fc42542f740fe23d1c15d8  decks/deck_lab_08.pdf' | sha256sum -c -
+          gdown '18zViW8cjTPy7AUC4Qskv2xFt5pZHTps4' -O 'decks/deck_lab_09.pdf'
+          echo 'cef94afbf42ca8fe2b9a5060c1b7453e1f25730bc6ff1513fdf49ea7ce3a7638  decks/deck_lab_09.pdf' | sha256sum -c -
+          gdown '1jqPxK0F1m38w2VmWyBmimV96AE1pMA1E' -O 'decks/deck_lab_10.pdf'
+          echo '3b29c66459426f146a554897e62cdc85a3df72b681048ebf04b0db5ce6740415  decks/deck_lab_10.pdf' | sha256sum -c -
+          gdown '1XPt1VePWIpivz2fsmX8On4g6nCiDlaii' -O 'decks/deck_lab_11.pdf'
+          echo 'd6906e054df1415da602e14c948fb610022ef0471b5d23be9db1054832b7d53e  decks/deck_lab_11.pdf' | sha256sum -c -
+          gdown '1NIQdwmudCV7kJ7nhem57CnaOGlxWk94p' -O 'decks/deck_lab_12.pdf'
+          echo '80299a89ca1fd38770140f3851807594406a17d7f334e243c843365e73d7756a  decks/deck_lab_12.pdf' | sha256sum -c -
+          gdown '1bioUcVOk7pzZkKU7tlyBzQxWW6Kiaz9e' -O 'decks/deck_lab_13.pdf'
+          echo '27a04ada6f37e77027bc01132e0a362e520b8d03597ceec25caf5fc112b3566d  decks/deck_lab_13.pdf' | sha256sum -c -
+          gdown '1zxXdcV4eUKktkMZ1YcXFChUBLxTzgSsx' -O 'decks/deck_lab_14.pdf'
+          echo 'f5614855dc21af2cda6d44397a992ccf87ff811bddeff523a7b47bf523812c47  decks/deck_lab_14.pdf' | sha256sum -c -
+          gdown '12Wn-6p-wCdu1JEJXeU6SHFiAWZhLLiPg' -O 'decks/deck_lab_15.pdf'
+          echo '37dc6d4d7aa6f48668920f814b51b59d0d2a88386f4c19b2b4dfde356902c111  decks/deck_lab_15.pdf' | sha256sum -c -
+          gdown '1NJQH2p-t-md5T-D9SdLr4vN-qxphpd8v' -O 'decks/deck_lab_16.pdf'
+          echo 'dc4600eb209fcf41678596df190c4ca396d7715e9bd4ba8b73166d7b7bcd394a  decks/deck_lab_16.pdf' | sha256sum -c -
+      - name: Commit verified PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add decks/deck_lab_*.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import all 16 original laboratory deck PDFs'
+            git push origin HEAD:main
+          fi
